@@ -1,0 +1,101 @@
+/* PathFinder TN — shared design tokens */
+:root {
+  --sand:        #FAF7F2;
+  --sand-2:      #F3EDE3;
+  --sand-3:      #E8DFD0;
+  --cream:       #FFFCF8;
+  --white:       #FFFFFF;
+
+  --red:         #C45C5C;
+  --red-soft:    #D4726A;
+  --red-muted:   #F0E0DE;
+  --red-glow:    rgba(196, 92, 92, 0.12);
+
+  --gold:        #C9A227;
+  --gold-soft:   #E8D5A3;
+  --green:       #5A8F7B;
+  --green-soft:  #E2EDE8;
+
+  --text:        #2C2416;
+  --text-2:      #5C5346;
+  --text-3:      #8A8175;
+
+  --border:      #E5DDD2;
+  --border-2:    #D9CFC2;
+
+  --success:     #5A8F7B;
+  --warning:     #C9A227;
+  --error:       #C45C5C;
+
+  --radius:      12px;
+  --radius-lg:   18px;
+  --radius-xl:   24px;
+  --shadow-sm:   0 1px 3px rgba(44, 36, 22, 0.06);
+  --shadow:      0 4px 20px rgba(44, 36, 22, 0.08);
+  --shadow-lg:   0 12px 40px rgba(44, 36, 22, 0.1);
+  --ease:        0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body:    'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--sand);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+button { font-family: inherit; cursor: pointer; }
+
+/* Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 32px;
+  background: var(--red);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: none;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 14px var(--red-glow);
+  transition: background var(--ease), transform var(--ease), box-shadow var(--ease);
+}
+
+.btn-primary:hover {
+  background: var(--red-soft);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px var(--red-glow);
+}
+
+.btn-primary:active { transform: translateY(0); }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: all var(--ease);
+}
+
+.btn-ghost:hover {
+  border-color: var(--red-soft);
+  color: var(--red);
+  background: var(--red-muted);
+}

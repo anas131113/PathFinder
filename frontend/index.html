@@ -1,83 +1,34 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PathFinder TN</title>
+  <title>PathFinder TN — Chat</title>
   <link rel="icon" type="image/png" href="logo.png" />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: hidden; background: var(--sand); }
 
-    :root {
-      --navy:       #0a0f1e;
-      --navy-2:     #0f172a;
-      --navy-3:     #1e293b;
-      --navy-4:     #334155;
-      --accent:     #38bdf8;
-      --accent-2:   #0ea5e9;
-      --accent-glow:#38bdf820;
-      --text:       #f1f5f9;
-      --text-2:     #94a3b8;
-      --text-3:     #64748b;
-      --card:       #0f172a;
-      --card-border:#1e293b;
-      --input-bg:   #1e293b;
-      --success:    #10b981;
-      --warning:    #f59e0b;
-      --error:      #ef4444;
-      --radius:     12px;
-      --radius-lg:  20px;
-      --shadow:     0 4px 24px rgba(0,0,0,0.4);
-      --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    [data-theme="light"] {
-      --navy:       #f8fafc;
-      --navy-2:     #f1f5f9;
-      --navy-3:     #e2e8f0;
-      --navy-4:     #cbd5e1;
-      --text:       #0f172a;
-      --text-2:     #475569;
-      --text-3:     #94a3b8;
-      --card:       #ffffff;
-      --card-border:#e2e8f0;
-      --input-bg:   #f1f5f9;
-      --accent-glow:#38bdf810;
-      --shadow:     0 4px 24px rgba(0,0,0,0.08);
-    }
-
-    html, body {
-      height: 100%;
-      background: var(--navy);
-      color: var(--text);
-      font-family: 'DM Sans', sans-serif;
-      font-size: 15px;
-      line-height: 1.6;
-      transition: background var(--transition), color var(--transition);
-    }
-
-    /* ── LAYOUT ── */
     .app {
       display: grid;
-      grid-template-rows: 64px 1fr;
-      grid-template-columns: 280px 1fr;
-      grid-template-areas:
-        "navbar navbar"
-        "sidebar main";
+      grid-template-rows: 60px 1fr;
+      grid-template-columns: 300px 1fr;
+      grid-template-areas: "navbar navbar" "sidebar main";
       height: 100vh;
-      overflow: hidden;
     }
 
-    /* ── NAVBAR ── */
+    /* ── Navbar ── */
     .navbar {
       grid-area: navbar;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 28px;
-      background: var(--navy-2);
-      border-bottom: 1px solid var(--card-border);
+      padding: 0 24px;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
       z-index: 100;
     }
 
@@ -87,88 +38,60 @@
       gap: 12px;
     }
 
+    .navbar-brand a { display: flex; align-items: center; gap: 12px; }
+
     .navbar-logo {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       object-fit: contain;
     }
 
-    .navbar-logo-fallback {
-      width: 36px;
-      height: 36px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
     .brand-name {
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-      font-size: 1.2rem;
-      letter-spacing: -0.02em;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.15rem;
       color: var(--text);
     }
 
-    .brand-name span {
-      color: var(--accent);
-    }
+    .brand-name span { color: var(--red); }
 
     .navbar-right {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
     }
 
     .badge-status {
       display: flex;
       align-items: center;
-      gap: 6px;
-      font-size: 0.75rem;
+      gap: 7px;
+      font-size: 0.78rem;
+      font-weight: 500;
       color: var(--text-2);
-      background: var(--navy-3);
-      padding: 4px 12px;
-      border-radius: 20px;
-      border: 1px solid var(--card-border);
+      background: var(--sand-2);
+      padding: 6px 14px;
+      border-radius: 100px;
+      border: 1px solid var(--border);
     }
 
     .badge-dot {
       width: 7px;
       height: 7px;
-      background: var(--success);
+      background: var(--green);
       border-radius: 50%;
-      animation: pulse 2s infinite;
+      animation: pulse 2.5s ease-in-out infinite;
     }
 
     @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.4; }
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.85); }
     }
 
-    .theme-toggle {
-      width: 40px;
-      height: 40px;
-      border: 1px solid var(--card-border);
-      border-radius: 10px;
-      background: var(--navy-3);
-      color: var(--text-2);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all var(--transition);
-    }
-
-    .theme-toggle:hover {
-      background: var(--navy-4);
-      color: var(--accent);
-      border-color: var(--accent);
-    }
-
-    /* ── SIDEBAR ── */
+    /* ── Sidebar ── */
     .sidebar {
       grid-area: sidebar;
-      background: var(--navy-2);
-      border-right: 1px solid var(--card-border);
+      background: var(--cream);
+      border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -176,33 +99,34 @@
 
     .sidebar-section {
       padding: 20px;
-      border-bottom: 1px solid var(--card-border);
+      border-bottom: 1px solid var(--border);
     }
 
     .sidebar-label {
       font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
+      font-weight: 700;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--text-3);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    /* ── UPLOAD ZONE ── */
     .upload-zone {
-      border: 1.5px dashed var(--card-border);
-      border-radius: var(--radius);
-      padding: 24px 16px;
+      border: 1.5px dashed var(--border-2);
+      border-radius: var(--radius-lg);
+      padding: 22px 14px;
       text-align: center;
       cursor: pointer;
-      transition: all var(--transition);
+      background: var(--white);
+      transition: border-color var(--ease), background var(--ease), box-shadow var(--ease);
       position: relative;
-      overflow: hidden;
     }
 
-    .upload-zone:hover, .upload-zone.dragover {
-      border-color: var(--accent);
-      background: var(--accent-glow);
+    .upload-zone:hover,
+    .upload-zone.dragover {
+      border-color: var(--red-soft);
+      background: var(--red-muted);
+      box-shadow: var(--shadow-sm);
     }
 
     .upload-zone input[type="file"] {
@@ -212,48 +136,36 @@
       cursor: pointer;
     }
 
-    .upload-icon {
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
+    .upload-icon { color: var(--red); margin-bottom: 8px; }
 
     .upload-title {
-      font-family: 'Syne', sans-serif;
       font-weight: 600;
       font-size: 0.85rem;
       color: var(--text);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
-    .upload-hint {
-      font-size: 0.75rem;
-      color: var(--text-3);
-    }
+    .upload-hint { font-size: 0.74rem; color: var(--text-3); }
 
-    .upload-progress {
-      margin-top: 12px;
-      display: none;
-    }
+    .upload-progress { margin-top: 12px; display: none; }
 
     .progress-bar {
-      height: 3px;
-      background: var(--navy-4);
+      height: 4px;
+      background: var(--sand-3);
       border-radius: 10px;
       overflow: hidden;
     }
 
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      background: linear-gradient(90deg, var(--red), var(--gold));
       border-radius: 10px;
-      width: 0%;
-      transition: width 0.3s ease;
-      animation: loading 1.5s infinite;
+      animation: loading 1.4s ease-in-out infinite;
     }
 
     @keyframes loading {
       0% { width: 0%; }
-      50% { width: 70%; }
+      50% { width: 75%; }
       100% { width: 100%; }
     }
 
@@ -261,54 +173,46 @@
       display: none;
       align-items: center;
       gap: 8px;
-      background: var(--accent-glow);
-      border: 1px solid var(--accent);
+      background: var(--green-soft);
+      border: 1px solid rgba(90, 143, 123, 0.25);
       border-radius: var(--radius);
-      padding: 10px 14px;
+      padding: 10px 12px;
       margin-top: 10px;
-      font-size: 0.8rem;
-      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--green);
     }
 
-    /* ── QUICK ACTIONS ── */
-    .quick-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .quick-actions { display: flex; flex-direction: column; gap: 6px; }
 
     .quick-btn {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 10px 14px;
-      border: 1px solid var(--card-border);
+      padding: 11px 14px;
+      border: 1px solid var(--border);
       border-radius: var(--radius);
-      background: transparent;
+      background: var(--white);
       color: var(--text-2);
-      font-family: 'DM Sans', sans-serif;
       font-size: 0.82rem;
-      cursor: pointer;
+      font-weight: 500;
       text-align: left;
-      transition: all var(--transition);
+      transition: all var(--ease);
     }
 
     .quick-btn:hover {
-      background: var(--navy-3);
+      border-color: var(--red-soft);
       color: var(--text);
-      border-color: var(--accent);
+      background: var(--red-muted);
+      transform: translateX(2px);
     }
 
-    .quick-btn svg {
-      color: var(--accent);
-      flex-shrink: 0;
-    }
+    .quick-btn svg { color: var(--red); flex-shrink: 0; }
 
-    /* ── SESSION CONTROLS ── */
     .session-controls {
       padding: 16px 20px;
       margin-top: auto;
-      border-top: 1px solid var(--card-border);
+      border-top: 1px solid var(--border);
     }
 
     .reset-btn {
@@ -318,145 +222,122 @@
       justify-content: center;
       gap: 8px;
       padding: 10px;
-      border: 1px solid var(--card-border);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
-      background: transparent;
+      background: var(--white);
       color: var(--text-3);
-      font-family: 'DM Sans', sans-serif;
       font-size: 0.8rem;
-      cursor: pointer;
-      transition: all var(--transition);
+      font-weight: 500;
+      transition: all var(--ease);
     }
 
     .reset-btn:hover {
       border-color: var(--error);
       color: var(--error);
-      background: #ef444410;
+      background: var(--red-muted);
     }
 
-    /* ── MAIN CHAT ── */
+    /* ── Main ── */
     .main {
       grid-area: main;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      background: var(--navy);
+      background: var(--sand);
     }
 
-    /* ── LANDING HERO (shown before any message) ── */
+    /* ── Hero (empty state) ── */
     .hero {
       flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 40px;
+      padding: 40px 32px;
       text-align: center;
     }
 
     .hero-logo {
-      width: 80px;
-      height: 80px;
+      width: 72px;
+      height: 72px;
       object-fit: contain;
-      margin-bottom: 24px;
-    }
-
-    .hero-logo-fallback {
-      width: 80px;
-      height: 80px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .hero-title {
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-      font-size: clamp(2rem, 4vw, 3rem);
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-      margin-bottom: 14px;
-      background: linear-gradient(135deg, var(--text) 40%, var(--accent));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      color: var(--text);
+      margin-bottom: 10px;
     }
 
     .hero-tagline {
-      font-size: 1rem;
+      font-size: 0.95rem;
       color: var(--text-2);
-      margin-bottom: 48px;
-      max-width: 420px;
+      margin-bottom: 36px;
+      max-width: 400px;
+      line-height: 1.6;
     }
 
     .hero-cards {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
-      max-width: 520px;
+      max-width: 480px;
       width: 100%;
     }
 
     .hero-card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius);
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
       padding: 18px;
       text-align: left;
       cursor: pointer;
-      transition: all var(--transition);
+      transition: all var(--ease);
     }
 
     .hero-card:hover {
-      border-color: var(--accent);
-      background: var(--navy-3);
+      border-color: var(--red-soft);
+      box-shadow: var(--shadow);
       transform: translateY(-2px);
-      box-shadow: 0 8px 24px var(--accent-glow);
     }
 
-    .hero-card-icon {
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
+    .hero-card-icon { color: var(--red); margin-bottom: 10px; }
 
     .hero-card-title {
-      font-family: 'Syne', sans-serif;
       font-weight: 600;
       font-size: 0.85rem;
       color: var(--text);
       margin-bottom: 4px;
     }
 
-    .hero-card-desc {
-      font-size: 0.75rem;
-      color: var(--text-3);
-    }
+    .hero-card-desc { font-size: 0.74rem; color: var(--text-3); line-height: 1.4; }
 
-    /* ── MESSAGES ── */
+    /* ── Messages ── */
     .messages-area {
       flex: 1;
       overflow-y: auto;
-      padding: 32px;
+      padding: 28px 32px;
       display: none;
       flex-direction: column;
-      gap: 20px;
+      gap: 24px;
       scroll-behavior: smooth;
     }
 
-    .messages-area::-webkit-scrollbar { width: 4px; }
-    .messages-area::-webkit-scrollbar-track { background: transparent; }
-    .messages-area::-webkit-scrollbar-thumb { background: var(--navy-4); border-radius: 4px; }
+    .messages-area::-webkit-scrollbar { width: 5px; }
+    .messages-area::-webkit-scrollbar-thumb { background: var(--sand-3); border-radius: 4px; }
 
     .message {
       display: flex;
-      gap: 14px;
-      max-width: 820px;
-      animation: msgIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      gap: 12px;
+      max-width: 780px;
+      animation: msgIn 0.35s ease-out;
     }
 
     @keyframes msgIn {
-      from { opacity: 0; transform: translateY(10px); }
+      from { opacity: 0; transform: translateY(8px); }
       to   { opacity: 1; transform: translateY(0); }
     }
 
@@ -466,64 +347,57 @@
     }
 
     .message-avatar {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      font-family: 'Syne', sans-serif;
+      font-size: 0.7rem;
       font-weight: 700;
-      font-size: 0.75rem;
     }
 
     .message-avatar.ai {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
+      background: var(--white);
+      border: 1px solid var(--border);
       overflow: hidden;
     }
 
-    .message-avatar.ai img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
+    .message-avatar.ai img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
 
     .message-avatar.user {
-      background: var(--navy-3);
-      border: 1px solid var(--card-border);
-      color: var(--text-2);
+      background: var(--red);
+      color: #fff;
     }
 
     .message-body {
-      background: var(--card);
-      border: 1px solid var(--card-border);
+      background: var(--white);
+      border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 16px 20px;
-      max-width: 680px;
-      color: var(--text);
+      max-width: 640px;
       font-size: 0.9rem;
-      line-height: 1.7;
+      line-height: 1.75;
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
     }
 
     .message.user .message-body {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: var(--red);
+      border-color: var(--red);
       color: #fff;
-      border-radius: var(--radius-lg) 4px var(--radius-lg) var(--radius-lg);
+      border-bottom-right-radius: 4px;
     }
 
-    .message.ai .message-body {
-      border-radius: 4px var(--radius-lg) var(--radius-lg) var(--radius-lg);
-    }
+    .message.ai .message-body { border-bottom-left-radius: 4px; }
 
-    .message-body strong { font-weight: 600; color: var(--accent); }
+    .message-body strong { font-weight: 600; color: var(--red); }
     .message.user .message-body strong { color: #fff; }
 
     .message-body h2, .message-body h3 {
-      font-family: 'Syne', sans-serif;
-      font-weight: 700;
+      font-family: var(--font-display);
+      font-weight: 600;
       margin: 14px 0 8px;
       color: var(--text);
     }
@@ -531,40 +405,40 @@
     .message.user .message-body h2,
     .message.user .message-body h3 { color: #fff; }
 
-    .message-body ul { padding-left: 20px; margin: 6px 0; }
-    .message-body li { margin-bottom: 4px; }
-
+    .message-body ul { padding-left: 20px; margin: 8px 0; }
+    .message-body li { margin-bottom: 5px; }
     .message-body p { margin-bottom: 8px; }
     .message-body p:last-child { margin-bottom: 0; }
 
     .message-time {
       font-size: 0.68rem;
       color: var(--text-3);
-      margin-top: 5px;
-      padding: 0 4px;
+      margin-top: 6px;
+      padding: 0 2px;
     }
 
-    /* ── TYPING INDICATOR ── */
+    /* ── Typing ── */
     .typing-indicator {
       display: none;
       align-items: center;
-      gap: 14px;
-      padding: 0 32px 16px;
+      gap: 12px;
+      padding: 0 32px 12px;
     }
 
     .typing-dots {
       display: flex;
       gap: 5px;
-      background: var(--card);
-      border: 1px solid var(--card-border);
+      background: var(--white);
+      border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 14px 18px;
+      box-shadow: var(--shadow-sm);
     }
 
     .typing-dots span {
       width: 7px;
       height: 7px;
-      background: var(--accent);
+      background: var(--red-soft);
       border-radius: 50%;
       animation: dot 1.4s infinite;
     }
@@ -574,30 +448,31 @@
 
     @keyframes dot {
       0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
-      40%            { transform: scale(1);   opacity: 1; }
+      40% { transform: scale(1); opacity: 1; }
     }
 
-    /* ── INPUT BAR ── */
+    /* ── Input ── */
     .input-area {
-      padding: 20px 32px 28px;
-      border-top: 1px solid var(--card-border);
-      background: var(--navy-2);
+      padding: 18px 28px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--white);
     }
 
     .input-wrapper {
       display: flex;
       align-items: flex-end;
-      gap: 12px;
-      background: var(--input-bg);
-      border: 1.5px solid var(--card-border);
-      border-radius: var(--radius-lg);
-      padding: 12px 16px;
-      transition: border-color var(--transition), box-shadow var(--transition);
+      gap: 10px;
+      background: var(--sand-2);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 10px 12px 10px 18px;
+      transition: border-color var(--ease), box-shadow var(--ease);
     }
 
     .input-wrapper:focus-within {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-glow);
+      border-color: var(--red-soft);
+      box-shadow: 0 0 0 3px var(--red-glow);
+      background: var(--white);
     }
 
     .chat-input {
@@ -606,8 +481,8 @@
       border: none;
       outline: none;
       resize: none;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.9rem;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
       color: var(--text);
       max-height: 140px;
       min-height: 24px;
@@ -617,22 +492,31 @@
     .chat-input::placeholder { color: var(--text-3); }
 
     .send-btn {
-      width: 38px;
-      height: 38px;
-      background: var(--accent);
+      width: 42px;
+      height: 42px;
+      background: var(--red);
       border: none;
-      border-radius: 10px;
+      border-radius: 50%;
       color: #fff;
-      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      transition: all var(--transition);
+      transition: background var(--ease), transform var(--ease), box-shadow var(--ease);
     }
 
-    .send-btn:hover { background: var(--accent-2); transform: scale(1.05); }
-    .send-btn:disabled { background: var(--navy-4); cursor: not-allowed; transform: none; }
+    .send-btn:hover:not(:disabled) {
+      background: var(--red-soft);
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px var(--red-glow);
+    }
+
+    .send-btn:disabled {
+      background: var(--sand-3);
+      color: var(--text-3);
+      cursor: not-allowed;
+      transform: none;
+    }
 
     .input-hint {
       font-size: 0.72rem;
@@ -641,47 +525,78 @@
       text-align: center;
     }
 
-    /* ── NOTIFICATION ── */
+    /* ── Notification ── */
     .notification {
       position: fixed;
-      top: 80px;
+      top: 72px;
       right: 24px;
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius);
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
       padding: 14px 18px;
       font-size: 0.85rem;
       color: var(--text);
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-lg);
       z-index: 1000;
       display: flex;
       align-items: center;
       gap: 10px;
       transform: translateX(120%);
       transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-      max-width: 320px;
+      max-width: 340px;
     }
 
     .notification.show { transform: translateX(0); }
-    .notification.success { border-left: 3px solid var(--success); }
-    .notification.error   { border-left: 3px solid var(--error); }
-    .notification.info    { border-left: 3px solid var(--accent); }
+    .notification.success { border-left: 4px solid var(--green); }
+    .notification.error   { border-left: 4px solid var(--error); }
+    .notification.info    { border-left: 4px solid var(--gold); }
 
-    /* ── MARKDOWN-LIKE FORMATTING ── */
-    .formatted-response h1 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; margin: 12px 0 6px; }
-    .formatted-response h2 { font-family: 'Syne', sans-serif; font-weight: 600; font-size: 1rem; margin: 10px 0 5px; color: var(--accent); }
+    /* ── Markdown ── */
+    .formatted-response h1 { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; margin: 12px 0 6px; }
+    .formatted-response h2 { font-family: var(--font-display); font-weight: 600; font-size: 1rem; margin: 10px 0 5px; color: var(--red); }
     .formatted-response h3 { font-weight: 600; font-size: 0.9rem; margin: 8px 0 4px; }
     .formatted-response ul { padding-left: 18px; margin: 4px 0 10px; }
     .formatted-response li { margin-bottom: 3px; }
-    .formatted-response strong { font-weight: 600; }
-    .formatted-response a { color: var(--accent); text-decoration: underline; }
+    .formatted-response a { color: var(--red); text-decoration: underline; }
 
-    /* ── RESPONSIVE ── */
+    /* ── Mobile ── */
+    .sidebar-toggle { display: none; }
+
     @media (max-width: 768px) {
-      .app { grid-template-columns: 1fr; grid-template-areas: "navbar" "main"; }
-      .sidebar { display: none; }
-      .messages-area { padding: 20px; }
-      .input-area { padding: 16px 20px 20px; }
+      .app {
+        grid-template-columns: 1fr;
+        grid-template-areas: "navbar" "main";
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 60px;
+        left: 0;
+        bottom: 0;
+        width: 280px;
+        z-index: 200;
+        transform: translateX(-100%);
+        transition: transform var(--ease);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .sidebar.open { transform: translateX(0); }
+
+      .sidebar-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--white);
+        color: var(--text-2);
+      }
+
+      .messages-area { padding: 20px 16px; }
+      .input-area { padding: 14px 16px 18px; }
+      .hero-cards { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -689,54 +604,35 @@
 
 <div class="app">
 
-  <!-- NAVBAR -->
   <nav class="navbar">
     <div class="navbar-brand">
-      <img src="logo.png" alt="PathFinder TN" class="navbar-logo" onerror="this.style.display='none'; document.getElementById('logo-fallback-nav').style.display='flex';" />
-      <div class="navbar-logo-fallback" id="logo-fallback-nav" style="display:none;">
-        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect width="36" height="36" rx="8" fill="#38bdf8" fill-opacity="0.15"/>
-          <path d="M18 6L28 12V24L18 30L8 24V12L18 6Z" stroke="#38bdf8" stroke-width="1.5" fill="none"/>
-          <circle cx="18" cy="18" r="4" fill="#38bdf8"/>
-          <line x1="18" y1="6" x2="18" y2="14" stroke="#38bdf8" stroke-width="1.5"/>
-          <line x1="18" y1="22" x2="18" y2="30" stroke="#38bdf8" stroke-width="1.5"/>
-          <line x1="28" y1="12" x2="21.5" y2="15.5" stroke="#38bdf8" stroke-width="1.5"/>
-          <line x1="14.5" y1="20.5" x2="8" y2="24" stroke="#38bdf8" stroke-width="1.5"/>
-          <line x1="8" y1="12" x2="14.5" y2="15.5" stroke="#38bdf8" stroke-width="1.5"/>
-          <line x1="21.5" y1="20.5" x2="28" y2="24" stroke="#38bdf8" stroke-width="1.5"/>
-        </svg>
-      </div>
-      <span class="brand-name">PathFinder <span>TN</span></span>
+      <a href="landing.html" title="Back to home">
+        <img src="logo.png" alt="" class="navbar-logo" onerror="this.style.display='none'" />
+        <span class="brand-name">PathFinder <span>TN</span></span>
+      </a>
     </div>
     <div class="navbar-right">
-      <div class="badge-status">
-        <div class="badge-dot"></div>
-        <span id="status-text">Agent ready</span>
-      </div>
-      <button class="theme-toggle" id="theme-toggle" title="Toggle theme">
-        <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-        </svg>
-        <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
-          <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
-          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-          <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
-          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Open menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
         </svg>
       </button>
+      <div class="badge-status">
+        <div class="badge-dot"></div>
+        <span id="status-text">Ready</span>
+      </div>
+      <a href="landing.html" class="btn-ghost">Home</a>
     </div>
   </nav>
 
-  <!-- SIDEBAR -->
-  <aside class="sidebar">
+  <aside class="sidebar" id="sidebar">
 
-    <!-- Upload -->
     <div class="sidebar-section">
-      <div class="sidebar-label">CV Upload</div>
+      <div class="sidebar-label">Your CV</div>
       <div class="upload-zone" id="upload-zone">
         <input type="file" id="cv-input" accept=".pdf" />
         <div class="upload-icon">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
             <polyline points="14 2 14 8 20 8"/>
             <line x1="12" y1="18" x2="12" y2="12"/>
@@ -744,7 +640,7 @@
           </svg>
         </div>
         <div class="upload-title">Drop your CV here</div>
-        <div class="upload-hint">PDF only — max 10MB</div>
+        <div class="upload-hint">PDF only — max 10 MB</div>
         <div class="upload-progress" id="upload-progress">
           <div class="progress-bar"><div class="progress-fill"></div></div>
         </div>
@@ -757,41 +653,31 @@
       </div>
     </div>
 
-    <!-- Quick Actions -->
     <div class="sidebar-section">
-      <div class="sidebar-label">Quick Actions</div>
+      <div class="sidebar-label">Quick actions</div>
       <div class="quick-actions">
-        <button class="quick-btn" onclick="sendQuick('Analyse my CV and give me a detailed report of strengths, weaknesses, and detected skills.')">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-          </svg>
+        <button class="quick-btn" type="button" onclick="sendQuick('Analyse my CV and give me a detailed report of strengths, weaknesses, and detected skills.')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           Analyse my CV
         </button>
-        <button class="quick-btn" onclick="sendQuick('Suggest concrete improvements and rewrite tips for my CV.')">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
-          </svg>
+        <button class="quick-btn" type="button" onclick="sendQuick('Suggest concrete improvements and rewrite tips for my CV.')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
           Improve my CV
         </button>
-        <button class="quick-btn" onclick="sendQuick('Search for real job offers that match my profile, including Tunisia and remote opportunities.')">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
-          </svg>
+        <button class="quick-btn" type="button" onclick="sendQuick('Search for real job offers that match my profile, including Tunisia and remote opportunities.')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
           Find job offers
         </button>
-        <button class="quick-btn" onclick="sendQuick('Recommend the best certifications and formations to boost my career prospects based on my profile.')">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
-          </svg>
+        <button class="quick-btn" type="button" onclick="sendQuick('Recommend the best certifications and formations to boost my career prospects based on my profile.')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
           Certifications
         </button>
       </div>
     </div>
 
-    <!-- Session -->
     <div class="session-controls">
-      <button class="reset-btn" id="reset-btn">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <button class="reset-btn" id="reset-btn" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <polyline points="1 4 1 10 7 10"/>
           <path d="M3.51 15a9 9 0 1 0 .49-4.95"/>
         </svg>
@@ -801,61 +687,37 @@
 
   </aside>
 
-  <!-- MAIN -->
   <main class="main">
 
-    <!-- Hero -->
     <div class="hero" id="hero">
-      <img src="logo.png" alt="PathFinder TN" class="hero-logo" onerror="this.style.display='none'; document.getElementById('hero-logo-fallback').style.display='flex';" />
-      <div class="hero-logo-fallback" id="hero-logo-fallback" style="display:none;">
-        <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect width="80" height="80" rx="20" fill="#38bdf8" fill-opacity="0.1"/>
-          <path d="M40 12L64 26V54L40 68L16 54V26L40 12Z" stroke="#38bdf8" stroke-width="2" fill="none"/>
-          <circle cx="40" cy="40" r="9" fill="#38bdf8" fill-opacity="0.2" stroke="#38bdf8" stroke-width="2"/>
-          <circle cx="40" cy="40" r="4" fill="#38bdf8"/>
-          <line x1="40" y1="12" x2="40" y2="31" stroke="#38bdf8" stroke-width="2"/>
-          <line x1="40" y1="49" x2="40" y2="68" stroke="#38bdf8" stroke-width="2"/>
-          <line x1="64" y1="26" x2="47" y2="35" stroke="#38bdf8" stroke-width="2"/>
-          <line x1="33" y1="45" x2="16" y2="54" stroke="#38bdf8" stroke-width="2"/>
-          <line x1="16" y1="26" x2="33" y2="35" stroke="#38bdf8" stroke-width="2"/>
-          <line x1="47" y1="45" x2="64" y2="54" stroke="#38bdf8" stroke-width="2"/>
-        </svg>
-      </div>
-      <h1 class="hero-title">PathFinder TN</h1>
-      <p class="hero-tagline">Trouve ta voie. Booste ton profil.<br/>Your AI-powered career coach.</p>
+      <img src="logo.png" alt="" class="hero-logo" onerror="this.style.display='none'" />
+      <h1 class="hero-title">How can I help you today?</h1>
+      <p class="hero-tagline">Upload your CV to get started, or pick a topic below. I speak French and English.</p>
       <div class="hero-cards">
         <div class="hero-card" onclick="sendQuick('What can you help me with?')">
           <div class="hero-card-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-            </svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           </div>
           <div class="hero-card-title">CV Analysis</div>
           <div class="hero-card-desc">Deep evaluation of your skills and profile</div>
         </div>
         <div class="hero-card" onclick="sendQuick('How do I improve my CV?')">
           <div class="hero-card-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
-            </svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
           </div>
           <div class="hero-card-title">CV Improvements</div>
           <div class="hero-card-desc">Concrete rewrites and optimization tips</div>
         </div>
         <div class="hero-card" onclick="sendQuick('Find job offers in Tunisia for software engineers.')">
           <div class="hero-card-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
-            </svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
           </div>
           <div class="hero-card-title">Job Search</div>
           <div class="hero-card-desc">Real offers in Tunisia and remote</div>
         </div>
         <div class="hero-card" onclick="sendQuick('What certifications should I pursue to advance my career?')">
           <div class="hero-card-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
-            </svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
           </div>
           <div class="hero-card-title">Certifications</div>
           <div class="hero-card-desc">Top certs and formations for your field</div>
@@ -863,10 +725,8 @@
       </div>
     </div>
 
-    <!-- Messages -->
     <div class="messages-area" id="messages-area"></div>
 
-    <!-- Typing -->
     <div class="typing-indicator" id="typing-indicator">
       <div class="message-avatar ai">
         <img src="logo.png" alt="AI" onerror="this.style.display='none'; this.parentNode.textContent='PF';" />
@@ -876,23 +736,21 @@
       </div>
     </div>
 
-    <!-- Input -->
     <div class="input-area">
       <div class="input-wrapper">
-        <textarea class="chat-input" id="chat-input" placeholder="Ask anything about your career, or upload your CV..." rows="1"></textarea>
-        <button class="send-btn" id="send-btn" title="Send">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <textarea class="chat-input" id="chat-input" placeholder="Ask about your career, or upload a CV from the sidebar…" rows="1"></textarea>
+        <button class="send-btn" id="send-btn" type="button" title="Send">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
           </svg>
         </button>
       </div>
-      <div class="input-hint">Press Enter to send — Shift+Enter for new line</div>
+      <div class="input-hint">Enter to send · Shift+Enter for a new line</div>
     </div>
 
   </main>
 </div>
 
-<!-- Notification -->
 <div class="notification" id="notification">
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="notif-icon" stroke-linecap="round" stroke-linejoin="round">
     <polyline points="20 6 9 17 4 12"/>
@@ -906,32 +764,10 @@
   let cvLoaded = false;
   let chatStarted = false;
 
-  // ── THEME ──
-  const themeToggle = document.getElementById('theme-toggle');
-  const iconMoon = document.getElementById('icon-moon');
-  const iconSun = document.getElementById('icon-sun');
-
-  const savedTheme = localStorage.getItem('pf-theme') || 'dark';
-  document.documentElement.setAttribute('data-theme', savedTheme);
-  updateThemeIcon(savedTheme);
-
-  themeToggle.addEventListener('click', () => {
-    const current = document.documentElement.getAttribute('data-theme');
-    const next = current === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('pf-theme', next);
-    updateThemeIcon(next);
+  // ── Mobile sidebar ──
+  document.getElementById('sidebar-toggle')?.addEventListener('click', () => {
+    document.getElementById('sidebar').classList.toggle('open');
   });
-
-  function updateThemeIcon(theme) {
-    if (theme === 'dark') {
-      iconMoon.style.display = 'block';
-      iconSun.style.display = 'none';
-    } else {
-      iconMoon.style.display = 'none';
-      iconSun.style.display = 'block';
-    }
-  }
 
   // ── NOTIFICATION ──
   function showNotif(msg, type = 'info') {
@@ -999,7 +835,7 @@
       }
     } catch (err) {
       progress.style.display = 'none';
-      document.getElementById('status-text').textContent = 'Agent ready';
+      document.getElementById('status-text').textContent = 'Ready';
       showNotif(err.message || 'Upload failed. Is the backend running?', 'error');
     }
   }
@@ -1109,7 +945,6 @@
     if (show) document.getElementById('messages-area').scrollTop = 99999;
   }
 
-  // ── INPUT AUTO-RESIZE ──
   const chatInput = document.getElementById('chat-input');
   chatInput.addEventListener('input', () => {
     chatInput.style.height = 'auto';
@@ -1125,7 +960,6 @@
 
   document.getElementById('send-btn').addEventListener('click', sendMessage);
 
-  // ── RESET ──
   document.getElementById('reset-btn').addEventListener('click', async () => {
     try {
       await fetch(`${API_BASE}/reset`, {
@@ -1139,7 +973,7 @@
     document.getElementById('messages-area').style.display = 'none';
     document.getElementById('hero').style.display = 'flex';
     document.getElementById('cv-loaded-badge').style.display = 'none';
-    document.getElementById('status-text').textContent = 'Agent ready';
+    document.getElementById('status-text').textContent = 'Ready';
     cvLoaded = false;
     chatStarted = false;
     showNotif('Session reset.', 'info');
